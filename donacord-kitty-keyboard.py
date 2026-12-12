@@ -5,13 +5,13 @@ import os
 import re
 import sys
 
-from endcord import terminal_utils, tui
+from donacord import terminal_utils, tui
 
 EXT_NAME = "Kitty Keyboard"
-EXT_VERSION = "0.1.0"
-EXT_ENDCORD_VERSION = "1.6.0"
+EXT_VERSION = "0.1.1"
+EXT_DONACORD_VERSION = "1.6.0"
 EXT_DESCRIPTION = "An extension that adds support for kitty keyboard protocol"
-EXT_SOURCE = "https://github.com/sparklost/endcord-kitty-keyboard"
+EXT_SOURCE = "https://github.com/sparklost/donacord-kitty-keyboard"
 logger = logging.getLogger(__name__)
 
 KITTY_FLAGS = 1 | 4 | 8 | 16
@@ -135,7 +135,7 @@ class Extension:
 
 
     def get_key(self, screen, backspace_code=127):   # noqa
-        """Drop-in replacement for endcord.keybinding.get_key() using kitty keyboard protocol"""
+        """Drop-in replacement for donacord.keybinding.get_key() using kitty keyboard protocol"""
         first = screen.getch()
         if first == -1:
             return -1
